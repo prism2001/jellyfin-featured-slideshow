@@ -1221,7 +1221,7 @@ const SlideshowManager = {
                  this.createPaginationDots();
                  await this.updateCurrentSlide(0);
                  if (!STATE.slideshow.slideInterval) {
-                      STATE.slideshow.slideInterval = new SlideTimer(() => { if (!STATE.slideshow.isPaused) this.nextSlide(); }, CONFIG.shuffleInterval);
+                      STATE.slideshow.slideInterval = new SlideTimer(() => { if (!STATE.slideshow.isPaused) this.nextSlide(); }, CONFIG.shuffleInterval).start();
                       // Let VisibilityObserver start it initially
                  } else {
                      // If interval exists but wasn't running
